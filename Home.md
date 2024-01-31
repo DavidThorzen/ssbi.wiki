@@ -1,0 +1,114 @@
+Welcome to the ssbi wiki!
+
+## Use the inactive relationship
+CALCULATE(SUM())
+
+## Error handling
+ERROR()
+ISERROR()
+IFERROR() - en förenkling av ISERROR() funktionen
+## Time intelligence
+- Dateadd
+	- Visa sales previous week
+	- Gör measure som tar diff på nuvarande med sales previous week
+	- Färga staplar i diagram där vi går över eller under
+
+```
+    CALCULATE(
+        [Total Sales],
+        DATEADD(
+            'Calendar'[Date],
+            -7,
+            DAY
+        )
+    )
+```
+
+- Datediff
+
+
+
+- Sameperiodlastyear
+```
+CALCULATE(
+        [Sum Line Total],
+        SAMEPERIODLASTYEAR('Date'[Date])
+    )
+```
+
+- Parallellperiod
+
+```
+   CALCULATE(
+        [Sum Line Total],
+        PARALLELPERIOD(
+            'Date'[Date],
+            -1,
+            MONTH
+        )
+    )
+```
+
+## Ranking
+- Ranka produkter och kunder
+- Behöver ske utifrån specifika kategorier
+- Går att använda i filter för aktuell visualisering
+
+```
+    RANKX(
+        ALL('DimProduct'),
+        [Sum Line Total]
+    )
+```
+## Skapa egna tabeller
+- DATATABLE
+
+```
+DataTable("CategoryID", STRING,  
+    "Category", STRING  
+    ,{  
+            {"1","Bikes"},  
+            {"2","Parts"},  
+            {"3","Clothes"},  
+            {"4","Accessories"}
+    }  
+)
+```
+
+- SUMMARIZE
+
+```    
+SUMMARIZE(
+	'DimCity',
+	'DimCity'[City],
+	"Sales Sum", [Qty],
+	"Number of products", DISTINCTCOUNT(FactSale[Stock Item Key])
+)
+```
+
+## Moving och Rolling Sums & Averages
+
+- Accumulated sum
+
+```
+CALCULATE(
+    SUM('FactSale'[Quantity]),
+    FILTER(
+        ALLSELECTED(DimDate[Date]),
+        DimDate[Date] <= MAX(DimDate[Date])
+    )
+)
+```
+
+```
+    VAR mindate = STARTOFMONTH('DimDate'[Date])
+    VAR maxdate = MAX('DimDate'[Date])
+    RETURN
+        CALCULATE(
+            SUM('FactSale'[Quantity]),
+            FILTER(
+                ALL('DimDate'[Date]),
+                'DimDate'[Date] >= mindate && 'DimDate'[Date] <= maxdate
+            )
+        )
+```
