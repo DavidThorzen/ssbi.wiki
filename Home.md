@@ -71,6 +71,23 @@ Bridge table = DISTINCT(
         [Sum Line Total]
     )
 ```
+## RANK
+RANKX visar ibland felaktiga värden när man visar det i en hierarki där rankingen inte gäller på en viss nivå. RANKX brukar visa 1 på alla rader då. För att hantera det finns det en nyare funktion RANK som hanterar det felet.
+
+```
+RANK =
+VAR SourceTable =
+    ADDCOLUMNS ( ALLSELECTED ( Product[Brand] ), "@Amt", [Rounded Sales] )
+VAR Result =
+    RANK (
+        DENSE,
+        SourceTable,
+        ORDERBY ( [@Amt], DESC, Product[Brand], ASC )
+    )
+RETURN
+    Result
+```
+
 ## Skapa egna tabeller
 - DATATABLE
 
