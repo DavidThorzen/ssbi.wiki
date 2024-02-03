@@ -48,6 +48,17 @@ CALCULATE(
         )
     )
 ```
+## Bridge table
+Används ibland för att skapa en sorts dimensionstabeller, eller snarare den första bryggan mellan fakta och dimensioner. De har fördelar genom att de enkelt kan sätta ihop innehåll från flera tabeller i en enda fråga och få ut unika värden.
+```
+Bridge table = DISTINCT(
+    UNION(
+        ALLNOBLANKROW('Vårdkostnad'[År]),
+        ALLNOBLANKROW('Skatteintäkter'[År]),
+        ALLNOBLANKROW('Folkmängd'[År]
+        )
+    ))
+```
 
 ## Ranking
 - Ranka produkter och kunder
