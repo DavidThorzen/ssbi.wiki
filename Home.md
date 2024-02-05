@@ -71,6 +71,11 @@ Bridge table = DISTINCT(
         [Sum Line Total]
     )
 ```
+```
+RANKX(ALL(DimProduct[Name]), 
+[Qty By Order Date], , ASC, Dense)
+```
+
 ## RANK
 RANKX visar ibland felaktiga värden när man visar det i en hierarki där rankingen inte gäller på en viss nivå. RANKX brukar visa 1 på alla rader då. För att hantera det finns det en nyare funktion RANK som hanterar det felet.
 
